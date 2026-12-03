@@ -2,8 +2,8 @@
 <div class="narrow">
     <p class="breadcrumb"><a href="/">トップ</a> / <a href="/games/">ゲーム</a> / GG Demon</p>
 </div>
-<section class="game-hero narrow">
-    <div class="card-art art-ggdemon">BATTLE CHARGE</div>
+<section class="game-hero narrow c-battle">
+    <div class="card-art" data-img="/assets/img/games/ggdemon.webp"><span class="art-label">BATTLE CHARGE</span></div>
     <h1>GG Demon - Battle Charge</h1>
     <p class="lead">お互いに同時に行動を選び、その組み合わせで結果が決まるターン制の読み合いバトルです。CPU戦、塔を登るタワーモード、オンライン対戦が遊べます。</p>
     <ul class="facts">
@@ -12,11 +12,10 @@
         <li><span>1戦の長さ</span>2〜5分</li>
         <li><span>料金</span>無料・登録不要</li>
     </ul>
-    <a class="btn" href="/games/ggdemon/play/">遊ぶ</a>
-    <a class="btn btn-ghost" href="#rules">ルールを読む</a>
+    <div class="btn-row"><a class="btn btn-play" href="/games/ggdemon/play/">遊ぶ</a><a class="btn btn-sub" href="#rules">ルールを読む</a></div>
 </section>
 
-<article class="narrow prose">
+<article class="narrow prose c-battle">
     <h2>どんなゲーム？</h2>
     <p>やることは、毎ターン3つの行動から1つを選ぶだけです。ただし相手も同時に選ぶので、「相手は次に何を出すか」を読むことが勝負のすべてになります。じゃんけんに似ていますが、行動ごとにエネルギーの増減があり、手持ちのエネルギーやHPによって「出せる手」と「出したい手」が変わっていくのが特徴です。</p>
 
@@ -79,7 +78,8 @@
     <p>また、1戦ごとに全ターンの局面と両者の行動を記録できるようにしています。記録は集計用のスクリプトで分析でき、プレイヤーがどの局面でどの手を選びやすいか、MASTER相手にどこで損をしているかがわかるようになっています。</p>
 
     <div class="play-cta">
-        <a class="btn" href="/games/ggdemon/play/">GG Demon を遊ぶ</a>
+        <p>ルールがわかったら、さっそく遊んでみましょう。</p>
+        <a class="btn btn-play" href="/games/ggdemon/play/">GG Demon を遊ぶ</a>
     </div>
     <p class="note">セーブデータと対戦記録はお使いのブラウザに保存されます。オンライン対戦では、マッチングと対戦の進行のためにプレイヤーIDと行動が対戦サーバーに送られます。</p>
 </article>

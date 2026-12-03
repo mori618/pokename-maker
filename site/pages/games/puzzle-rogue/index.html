@@ -2,8 +2,8 @@
 <div class="narrow">
     <p class="breadcrumb"><a href="/">トップ</a> / <a href="/games/">ゲーム</a> / Puzzle Rogue</p>
 </div>
-<section class="game-hero narrow">
-    <div class="card-art art-puzzle">PUZZLE ROGUE</div>
+<section class="game-hero narrow c-puzzle">
+    <div class="card-art" data-img="/assets/img/games/puzzle-rogue.webp"><span class="art-label">PUZZLE ROGUE</span></div>
     <h1>Puzzle Rogue（パズルローグ）</h1>
     <p class="lead">ドロップを動かしてコンボを組むパズルと、ショップでトークンを集めて自分だけのビルドを作るローグライクを組み合わせたゲームです。目標はサイクル25のクリアです。</p>
     <ul class="facts">
@@ -12,11 +12,10 @@
         <li><span>1回のプレイ</span>30分〜（途中保存あり）</li>
         <li><span>料金</span>無料・課金なし</li>
     </ul>
-    <a class="btn" href="/games/puzzle-rogue/play/">遊ぶ</a>
-    <a class="btn btn-ghost" href="#rules">ルールを読む</a>
+    <div class="btn-row"><a class="btn btn-play" href="/games/puzzle-rogue/play/">遊ぶ</a><a class="btn btn-sub" href="#rules">ルールを読む</a></div>
 </section>
 
-<article class="narrow prose">
+<article class="narrow prose c-puzzle">
     <h2>どんなゲーム？</h2>
     <p>Puzzle Rogue は、「パズルで稼ぐ」と「ショップで強くなる」をくり返して進むゲームです。1つの区切りを<strong>サイクル</strong>と呼び、各サイクルには<strong>目標コンボ数</strong>が設定されています。決められたターン数のうちに合計コンボ数が目標に届けばクリアで、ショップに進めます。</p>
     <p>目標コンボ数はサイクルが進むほど大きくなり、サイクル6、11、16、21、25 で大きく跳ね上がります。最初は8コンボで足りますが、終盤は数億、最後のサイクル25では約42億が必要です。手で組めるコンボ数には限りがあるので、終盤を越えるには、ショップで手に入れるトークンを組み合わせてコンボ数を何倍にも増やす必要があります。ここがこのゲームのいちばんの考えどころです。</p>
@@ -36,7 +35,7 @@
 
     <h2>コンボ数の計算方法</h2>
     <p>1ターンの最終コンボ数は、次の式で決まります。</p>
-    <p class="note">最終コンボ数 ＝（実際にそろえたコンボ数 ＋ ボーナス加算）× コンボ倍率</p>
+    <p class="note formula">最終コンボ数 ＝（実際にそろえたコンボ数 ＋ ボーナス加算）× コンボ倍率</p>
     <p>終盤ほど効いてくるのは<strong>倍率</strong>のほうです。加算は「+2」「+5」のように足し算なのに対して、倍率は「×2」「×5」と掛け算で効くため、倍率を持つトークンを重ねるとコンボ数が一気に増えます。ただし、加算が少ないと掛ける元の数が小さいままなので、序盤は加算を、中盤以降は倍率を意識してそろえるのが基本です。</p>
 
     <h2>形状ボーナス</h2>
@@ -86,7 +85,8 @@
     <p>もう1つは、スマートフォンでの遊びやすさです。縦持ちの画面に盤面とトークンが収まるように配置し、ホーム画面に追加してアプリのように起動できるようにしています。</p>
 
     <div class="play-cta">
-        <a class="btn" href="/games/puzzle-rogue/play/">Puzzle Rogue を遊ぶ</a>
+        <p>ルールがわかったら、さっそく遊んでみましょう。</p>
+        <a class="btn btn-play" href="/games/puzzle-rogue/play/">Puzzle Rogue を遊ぶ</a>
     </div>
     <p class="note">セーブデータはお使いのブラウザに保存されます。ブラウザのサイトデータを削除すると、進行状況も消えます。</p>
 </article>

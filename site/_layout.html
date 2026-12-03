@@ -11,11 +11,14 @@
     <meta property="og:title" content="{{title}}">
     <meta property="og:description" content="{{description}}">
     <meta property="og:site_name" content="yurand">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="{{og_image}}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#ffd23f">
     <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/assets/site.css">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8223576768449365" crossorigin="anonymous"></script>
 </head>
@@ -23,27 +26,37 @@
     <a class="skip" href="#main">本文へ移動</a>
     <header class="site-header">
         <div class="wrap header-inner">
-            <a class="logo" href="/">yurand<span class="logo-dot">.</span></a>
+            <a class="logo" href="/" aria-label="yurand トップ">
+                <img data-optional src="/assets/img/brand/logo.png" alt="yurand" width="200" height="50">
+                <span class="logo-text">yurand<b>.</b></span>
+            </a>
             <nav class="site-nav" aria-label="メインメニュー">
                 <a href="/games/"{{nav_games}}>ゲーム</a>
                 <a href="/nickname/"{{nav_tools}}>ツール</a>
+                {{nav_blog_item}}
                 <a href="/about/"{{nav_about}}>運営者情報</a>
             </nav>
         </div>
     </header>
+    <div class="marquee-lights" aria-hidden="true"></div>
 
     <main id="main">
 {{content}}
     </main>
 
     <footer class="site-footer">
+        <div class="marquee-lights alt" aria-hidden="true"></div>
         <div class="wrap footer-inner">
             <div>
-                <a class="logo logo-small" href="/">yurand<span class="logo-dot">.</span></a>
+                <a class="logo" href="/" aria-label="yurand トップ">
+                    <img data-optional src="/assets/img/brand/logo-white.png" alt="yurand" width="160" height="40">
+                    <span class="logo-text">yurand<b>.</b></span>
+                </a>
                 <p class="footer-note">個人で作ったブラウザゲームとツールを置いているサイトです。</p>
             </div>
             <nav class="footer-nav" aria-label="サイト情報">
                 <a href="/games/">ゲーム一覧</a>
+                {{footer_blog_item}}
                 <a href="/about/">運営者情報</a>
                 <a href="/contact/">お問い合わせ</a>
                 <a href="/terms/">利用規約・免責事項</a>
