@@ -124,6 +124,75 @@ def apply_slots(html):
     return html
 
 
+
+# ---------------------------------------------------------
+# UIスキン：site/assets/img/ui/ などに画像を置くと、CSSの枠や部品が画像に置き換わる
+#   nine：9スライス（四隅を保ったまま伸ばす）。slice＝元画像の角の幅(px)、w＝表示する枠の太さ(px)
+#   fill=False のものは中央を透明にして、要素の背景（ゲーム画像など）を見せる
+# ---------------------------------------------------------
+NINE_RESET = "border-style:solid;border-radius:0;box-shadow:none;background:transparent;-webkit-mask:none;mask:none;"
+SKIN = [
+    # 枠・ボタン（9スライス）
+    {"file": "ui/card", "sel": ".card", "nine": (48, 18), "extra": ".card:hover,.card:active{box-shadow:none}.card-art{border-radius:0}"},
+    {"file": "ui/button", "sel": ".btn", "nine": (48, 16), "extra": ".btn:hover,.btn:active{box-shadow:none}.btn:active{transform:translateY(3px)}"},
+    {"file": "ui/button-pressed", "sel": ".btn:active", "nine": (48, 16), "extra": ".btn:active{transform:none}"},
+    {"file": "ui/button-sub", "sel": ".btn.btn-sub", "nine": (48, 16)},
+    {"file": "ui/nav", "sel": ".site-nav a", "nine": (32, 10), "extra": ".site-nav a:hover,.site-nav a:active{box-shadow:none}"},
+    {"file": "ui/nav-active", "sel": '.site-nav a[aria-current="page"]', "nine": (32, 10)},
+    {"file": "ui/sign", "sel": ".sign", "nine": (40, 14)},
+    {"file": "ui/heading", "sel": ".prose h2", "nine": (40, 14)},
+    {"file": "ui/panel", "sel": ".facts li,.prose table", "nine": (32, 12)},
+    {"file": "ui/note", "sel": ".note", "nine": (40, 14)},
+    {"file": "ui/play-cta", "sel": ".play-cta", "nine": (64, 24), "extra": ".play-cta{background-image:none}"},
+    {"file": "ui/tag", "sel": ".tag", "nine": (24, 8)},
+    {"file": "ui/pill", "sel": ".eyebrow,.card-play,.cat", "nine": (30, 10), "extra": ".eyebrow,.cat{color:var(--ink)}"},
+    {"file": "ui/art-frame", "sel": ".hero-art,.game-hero .card-art,.post-header .card-art", "nine": (48, 18), "fill": False,
+     "extra": ".hero-art,.game-hero .card-art,.post-header .card-art{background-clip:padding-box}"},
+    # 帯・背景
+    {"file": "bg/header", "css": ".site-header{background:url('{u}') repeat-x center / auto 100%;border-bottom:0}"},
+    {"file": "bg/footer", "css": ".site-footer{background:var(--ink) url('{u}') repeat center / 480px auto}"},
+    {"file": "ui/marquee", "css": ".marquee-lights{height:18px;background:url('{u}') repeat-x 0 0 / auto 100%;animation:none}"},
+    {"file": "ui/marquee-alt", "css": ".marquee-lights.alt{background:url('{u}') repeat-x 0 0 / auto 100%}"},
+    {"file": "ui/table-head", "css": ".prose tr:first-child th{background:var(--ink) url('{u}') center / cover}"},
+    # 小さな部品（アイコン）
+    {"file": "ui/bullet", "css": ".prose h2::before{background:url('{u}') center / contain no-repeat;border:0;box-shadow:none;width:30px;height:30px}"},
+    {"file": "ui/bullet-small", "css": ".prose h3::before{background:url('{u}') center / contain no-repeat;border:0;transform:none;width:18px;height:18px}"},
+    {"file": "ui/note-icon", "css": ".note::before{content:'';background:url('{u}') center / contain no-repeat;border:0;width:28px;height:28px}"},
+    {"file": "ui/play-icon", "css": ".btn-play::before{border:0;width:20px;height:20px;background:url('{u}') center / contain no-repeat}"},
+    {"file": "ui/arrow", "css": ".link-more::after{border:0;transform:none;width:16px;height:16px;background:url('{u}') center / contain no-repeat}"},
+    {"file": "ui/list-dot", "css": ".prose ul{list-style:none;padding-left:1.7em}.prose ul>li{position:relative}"
+                                    ".prose ul>li::before{content:'';position:absolute;left:-1.35em;top:.5em;width:.85em;height:.85em;"
+                                    "background:url('{u}') center / contain no-repeat}"},
+]
+
+
+def build_skin():
+    rules = []
+    for part in SKIN:
+        u = find_asset(f"/assets/img/{part['file']}.png")
+        if not u:
+            continue
+        if "nine" in part:
+            s, w = part["nine"]
+            fill = " fill" if part.get("fill", True) else ""
+            reset = NINE_RESET if fill else NINE_RESET.replace("background:transparent;", "")
+            rules.append(
+                f"{part['sel']}{{{reset}border-width:{w}px;"
+                f"border-image:url('{u}') {s}{fill} / {w}px / 0 stretch}}"
+            )
+        if "css" in part:
+            rules.append(part["css"].replace("{u}", u))
+        if "extra" in part:
+            rules.append(part["extra"])
+    if not rules:
+        return False
+    (DIST / "assets" / "skin.css").write_text(
+        "/* site/assets/img/ の画像から自動生成。手で編集しない */\n" + "\n".join(rules) + "\n",
+        encoding="utf-8",
+    )
+    return True
+
+
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
@@ -217,6 +286,8 @@ def render(layout, meta, body, path):
 
 def render_pages():
     layout = (SITE / "_layout.html").read_text(encoding="utf-8")
+    skin = '<link rel="stylesheet" href="/assets/skin.css">' if build_skin() else ""
+    layout = layout.replace("{{skin_css}}", skin)
     pages = []
     for src in sorted(PAGES.rglob("*.html")):
         text = src.read_text(encoding="utf-8")
