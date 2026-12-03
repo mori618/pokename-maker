@@ -9,6 +9,7 @@
   出力ディレクトリ: dist
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -43,9 +44,35 @@ STATIC_EXCLUDE_SUFFIX = (".md", ".ps1", ".txt", ".csv")
 META_RE = re.compile(r"^\s*<!--meta\s+(\{.*?\})\s*-->\s*", re.S)
 
 
+def node_env():
+    """ゲームのフォルダでも、サイトのトップと同じ Node を使わせる。
+
+    Cloudflare Pages のビルド環境は asdf でフォルダごとに Node を切り替えるため、
+    取ってきたゲームのフォルダではバージョンが決まらず npm が動かない。
+    トップで実行した node のバージョンを ASDF_NODEJS_VERSION で渡す。
+    """
+    env = dict(os.environ)
+    try:
+        ver = subprocess.run(
+            ["node", "--version"], cwd=ROOT, capture_output=True, text=True, check=True
+        ).stdout.strip().lstrip("v")
+        if ver:
+            env["ASDF_NODEJS_VERSION"] = ver
+            print(f"node {ver}", flush=True)
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    return env
+
+
+ENV = None
+
+
 def run(cmd, cwd=None):
+    global ENV
+    if ENV is None:
+        ENV = node_env()
     print("+", " ".join(cmd), flush=True)
-    subprocess.run(cmd, cwd=cwd, check=True)
+    subprocess.run(cmd, cwd=cwd, check=True, env=ENV)
 
 
 def render_pages():
