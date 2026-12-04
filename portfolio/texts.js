@@ -146,3 +146,30 @@ APP_TEXTS.swingjump = {
 
   }
 };
+
+// たい焼きスロットのテキスト
+APP_TEXTS.taiyaki = {
+  hero: {
+    title: "たい焼きスロット",
+    subtitle: "リールもリーチも大当たりも、<br class=\"md:hidden\" />ぜんぶたい焼き。<br />頭・胴・しっぽをそろえてジャンボたい焼きを焼き上げろ！",
+    play_btn: "今すぐプレイ！"
+  },
+  point: {
+    title: "熱狂のポイント",
+    desc1: "「ここで勝負するか、受け取るか」が熱い。",
+    desc2: "リーチがはずれても、3本目だけ焼き直すチャンスあり。費用は毎回変わるので、おトクな時に勝負しよう。当たったら「もうひと焼き」で2倍を狙うか、そのまま受け取るかも自分しだい。",
+    desc3: "BETの一部は窯にどんどんたまっていく。ジャンボたい焼きがそろえば窯のあんこを総取り、さらにフィーバー突入！"
+  },
+  steps: {
+    title: "遊び方",
+    step1_title: "BETを決める",
+    step1_desc: "BETは10〜200。大きく賭けるほど当たりも大きい！",
+    step2_title: "SPINで焼く",
+    step2_desc: "5本のラインのどこかに同じたい焼きが3つそろえば当たり！",
+    step3_title: "勝負か、受け取るか",
+    step3_desc: "焼き直し・もうひと焼きで、リスクをとって大きく狙おう！"
+  },
+  footer: {
+    tech: "<span class=\"font-bold text-slate-300\">開発技術:</span> JavaScript / HTML5 / CSS3 / Web Audio"
+  }
+};

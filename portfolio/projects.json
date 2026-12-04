@@ -42,5 +42,15 @@
     "tags": ["ゲーム", "パズル", "ローグライク", "React", "JavaScript"],
     "created_at": "2024-04-01",
     "in_development": true
+  },
+  {
+    "id": "taiyaki-slot",
+    "title": "たい焼きスロット",
+    "category": "game",
+    "description_short": "たい焼きだらけの3リールスロット。頭・胴・しっぽをそろえてジャンボたい焼きを焼き上げろ！焼き直しやダブルアップで勝負どころを選べる。",
+    "thumbnail": "./images/taiyaki-slot-thumb.jpg",
+    "detail_url": "./projects/taiyaki-slot.html",
+    "tags": ["ゲーム", "スロット", "カジュアル", "JavaScript"],
+    "created_at": "2026-12-04"
   }
 ]
