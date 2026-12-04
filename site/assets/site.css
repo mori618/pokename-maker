@@ -216,6 +216,7 @@ img { max-width: 100%; height: auto; display: block; }
 .c-battle { --c: var(--orange); }
 .c-fishing { --c: var(--cyan); }
 .c-swing { --c: var(--mint); }
+.c-taiyaki { --c: #f0533e; }
 .c-tool { --c: var(--yellow); }
 .c-blog { --c: var(--pink); }
 
